@@ -12,6 +12,11 @@ function rnd(a,b){return a+Math.random()*(b-a)}function ri(n){return Math.floor(
 function pick(a){return a[ri(a.length)]}function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 
 /* ---------- save ---------- */
+/* one-time wipe at/after 4:00am ET Sat Nov 28, 2026 so Zoe starts fresh in the morning. Flag keeps it from repeating. */
+(function(){var FLAG='zbs_reset_20261128_done',AT=Date.parse('2026-11-28T04:00:00-05:00');
+  try{if(Date.now()<AT||localStorage.getItem(FLAG))return;
+    var rm=[],i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('zbs_')===0&&k!=='zbs_muted'&&k!==FLAG)rm.push(k)}
+    rm.forEach(function(k){localStorage.removeItem(k)});localStorage.setItem(FLAG,'1')}catch(e){}})();
 var S=ST.json('save',null)||{};
 S.names=S.names||[0,0,0];S.hats=S.hats||[0,1,2];S.st=S.st||[];S.uni=S.uni||0;S.walk=S.walk||0;
 function save(){ST.setJSON('save',S)}W.hubSave=save;addEventListener('hubsave',save);addEventListener('pagehide',save);
